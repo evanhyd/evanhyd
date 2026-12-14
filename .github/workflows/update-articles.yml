@@ -1,0 +1,51 @@
+name: Update Latest Articles
+
+on:
+  schedule:
+    - cron: '0 6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-readme:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout profile repo
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Sync latest articles from evanhyd.github.io
+        run: |
+          node -e "
+            const fs = require('fs');
+            (async () => {
+              const res = await fetch('https://evanhyd.github.io/articles.json');
+              if (!res.ok) throw new Error('Failed to fetch articles.json: ' + res.status);
+              const articles = await res.json();
+              const latest = articles.slice(0, 5);
+              const lines = latest.map(a =>
+                '- **' + a.date + '** - [' + a.title + '](https://evanhyd.github.io/#/article/' + encodeURIComponent(a.slug) + ')'
+              );
+              lines.push('', '[View all articles ->](https://evanhyd.github.io)');
+              const block = '<!-- ARTICLES:START -->\n' + lines.join('\n') + '\n<!-- ARTICLES:END -->';
+              const readme = fs.readFileSync('README.md', 'utf8');
+              const updated = readme.replace(/<!-- ARTICLES:START -->[\s\S]*?<!-- ARTICLES:END -->/, block);
+              fs.writeFileSync('README.md', updated);
+            })();
+          "
+
+      - name: Commit and push if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if ! git diff --quiet README.md; then
+            git add README.md
+            git commit -m "Update latest blog articles"
+            git push
+          fi
