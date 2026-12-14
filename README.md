@@ -1,4 +1,4 @@
-# Hi, I'm Evan He
+# Hi, I'm Evan
 
 Software Engineering, Cat Lover, Pseudo-Value Investor.  
 *Welcome to my box. I am not an NPC.*
