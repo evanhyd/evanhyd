@@ -10,7 +10,7 @@ Blog: **[evanhyd.github.io](https://evanhyd.github.io)**
 <!-- ARTICLES:START -->
 - **2026-12-13** - [Exponential Decaying and The Wasted Time in KittyEngineV5](https://evanhyd.github.io/#/article/chess-engine-time-management)
 - **2026-12-13** - [KittyEngine Development Timeline](https://evanhyd.github.io/#/article/kittyengine-development-timeline)
-- **2026-08-28** - [Hit me like a trainwreck](https://evanhyd.github.io/#/article/hit-me-like-a-trainwreck)
+- **2026-08-28** - [Hit me like a trainwreck 🚂](https://evanhyd.github.io/#/article/hit-me-like-a-trainwreck)
 - **2025-09-27** - [The Art of Abstraction - Polymorphic Memory Allocator](https://evanhyd.github.io/#/article/the-art-of-abstraction-polymorphic-memory-allocator)
 - **2025-09-16** - [“What’s Wrong, Warren?”](https://evanhyd.github.io/#/article/what-s-wrong-warren)
 
